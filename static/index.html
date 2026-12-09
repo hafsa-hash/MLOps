@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christ Chatbot · LLM vs RAG vs LLM+RAG</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <h1>Christ Chatbot</h1>
+      <p>LLM vs RAG vs LLM+RAG</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span id="status" class="pill">checking…</span>
+    <button id="btnSettings" class="icon-btn" title="LLM settings" aria-label="LLM settings">⚙</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="chat" role="tab">💬 Chatbot</button>
+  <button class="tab" data-tab="compare" role="tab">⚖️ Comparison</button>
+</nav>
+
+<main>
+<!-- ======================= TAB 1: CHATBOT ======================= -->
+<section id="tab-chat" class="panel active">
+  <div class="bot-picker" id="botPicker"></div>
+  <div class="chat-card">
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chips" id="chatChips"></div>
+    <form class="composer" id="composer">
+      <input id="chatInput" type="text" autocomplete="off" placeholder="Ask a question…" maxlength="400">
+      <button type="submit" id="chatSend">Send</button>
+    </form>
+  </div>
+</section>
+
+<!-- ======================= TAB 2: COMPARISON ======================= -->
+<section id="tab-compare" class="panel">
+  <h2 id="cmp-live">Ask all three at once</h2>
+  <p class="muted">Compare how each bot answers the same question.</p>
+  <form class="composer" id="cmpForm">
+    <input id="cmpInput" type="text" autocomplete="off" placeholder="Ask a question…" maxlength="400">
+    <button type="submit" id="cmpGo">Compare</button>
+  </form>
+  <div class="chips" id="cmpChips"></div>
+  <div id="cmpTruth" class="truth hidden"></div>
+  <div class="cols" id="cmpCols"></div>
+  <div id="cmpTable"></div>
+</section>
+</main>
+
+<dialog id="dlgSettings">
+  <form method="dialog" id="setForm">
+    <h3>LLM settings</h3>
+    <p class="muted small">Used by <b>LLM only</b> and <b>LLM + RAG</b>. RAG only needs no key. Stored in this browser only and sent to your local server.</p>
+    <label>Provider
+      <select id="setProvider">
+        <option value="">Server default (.env)</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="openai">OpenAI-compatible (OpenAI, Groq, Ollama…)</option>
+      </select>
+    </label>
+    <label>API key <input id="setKey" type="password" placeholder="sk-…" autocomplete="off"></label>
+    <label>Model <input id="setModel" type="text" placeholder="e.g. claude-haiku-5-5 or gpt-4o-mini"></label>
+    <label>Base URL (optional) <input id="setBase" type="text" placeholder="https://api.openai.com/v1  ·  http://localhost:11434/v1 for Ollama"></label>
+    <div class="row">
+      <button type="button" id="setClear" class="ghost">Clear</button>
+      <span class="grow"></span>
+      <button value="cancel" class="ghost">Cancel</button>
+      <button type="submit" value="ok" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

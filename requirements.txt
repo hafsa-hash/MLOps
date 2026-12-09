@@ -1,0 +1,4 @@
+flask>=3.0
+requests>=2.31
+# only needed if you re-run ingest.py on a machine without poppler's pdftotext:
+# pypdf>=4.0
